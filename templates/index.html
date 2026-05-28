@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vua Hàng Hiệu</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+</head>
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+    <div>
+        <span>Blog</span>
+        <span>Tải App</span>
+        <span>Hàng hiệu giảm 50%</span>
+    </div>
+
+    <div>
+        <span>TÀI KHOẢN</span>
+        <span>GIỎ HÀNG</span>
+    </div>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        VUA HÀNG HIỆU
+    </div>
+
+    <div class="search-box">
+
+        <input type="text"
+               placeholder="Tìm kiếm sản phẩm, thương hiệu...">
+
+        <button>🔍</button>
+
+    </div>
+
+</header>
+
+<!-- MENU -->
+
+<nav>
+
+    <a href="#">THƯƠNG HIỆU</a>
+    <a href="#">ĐỒNG HỒ</a>
+    <a href="#">TÚI XÁCH</a>
+    <a href="#">NƯỚC HOA</a>
+    <a href="#">MỸ PHẨM</a>
+    <a href="#">GIÀY</a>
+    <a href="#">THỜI TRANG</a>
+    <a href="#">TRANG SỨC</a>
+
+</nav>
+
+<!-- SLIDER -->
+
+<section class="slider">
+
+    <div class="slides">
+        <img src="{{ url_for('static',
+        filename='images/banner1.jpg') }}">
+    </div>
+
+    <div class="slides">
+        <img src="{{ url_for('static',
+        filename='images/banner2.jpg') }}">
+    </div>
+
+    <div class="slides">
+        <img src="{{ url_for('static',
+        filename='images/banner3.jpg') }}">
+    </div>
+
+</section>
+
+<!-- ICONS -->
+
+<section class="icon-section">
+
+    <div class="icon-box">
+        <div class="circle">🔥</div>
+        <p>Hot Deals</p>
+    </div>
+
+    <div class="icon-box">
+        <div class="circle">👜</div>
+        <p>Túi Xách</p>
+    </div>
+
+    <div class="icon-box">
+        <div class="circle">⌚</div>
+        <p>Đồng Hồ</p>
+    </div>
+
+    <div class="icon-box">
+        <div class="circle">💄</div>
+        <p>Mỹ Phẩm</p>
+    </div>
+
+    <div class="icon-box">
+        <div class="circle">👟</div>
+        <p>Giày Dép</p>
+    </div>
+
+</section>
+
+<!-- TITLE -->
+
+<h2 class="title">
+    🔥 HÀNG HIỆU BÁN CHẠY
+</h2>
+
+<!-- PRODUCTS -->
+
+<section class="products">
+
+{% for product in products %}
+
+<div class="product-card">
+
+    <img src="{{ url_for('static',
+    filename='images/' + product.image) }}">
+
+    <div class="product-content">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.price }}</p>
+
+        <button>Mua ngay</button>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</section>
+
+<!-- SLIDER SCRIPT -->
+
+<script>
+
+let slideIndex = 0;
+
+showSlides();
+
+function showSlides(){
+
+    let slides =
+    document.getElementsByClassName("slides");
+
+    for(let i = 0; i < slides.length; i++){
+
+        slides[i].style.display = "none";
+    }
+
+    slideIndex++;
+
+    if(slideIndex > slides.length){
+
+        slideIndex = 1;
+    }
+
+    slides[slideIndex - 1].style.display = "block";
+
+    setTimeout(showSlides, 3000);
+}
+
+</script>
+
+</body>
+</html>
